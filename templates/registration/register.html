@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+
+  <div class="w-full max-w-md">
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">
+          Inscription
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+          Crée ton compte pour commencer
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Django form -->
+        <div class="space-y-4
+                    [&>p]:flex 
+                    [&>p]:flex-col 
+                    [&>p]:gap-2
+                    [&>p>label]:text-sm 
+                    [&>p>label]:font-medium 
+                    [&>p>label]:text-gray-700
+                    [&>p>input]:w-full 
+                    [&>p>input]:px-4 
+                    [&>p>input]:py-3 
+                    [&>p>input]:rounded-xl 
+                    [&>p>input]:border 
+                    [&>p>input]:border-gray-300 
+                    [&>p>input]:focus:ring-2 
+                    [&>p>input]:focus:ring-green-500 
+                    [&>p>input]:focus:outline-none 
+                    [&>p>input]:transition
+                    [&>p>ul]:text-red-500
+                    [&>p>ul]:text-sm">
+          {{ form.as_p }}
+        </div>
+
+        <!-- Submit -->
+        <button 
+          type="submit"
+          class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition duration-300"
+        >
+          S'inscrire
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <p class="text-center text-gray-500 mt-6 text-sm">
+        Déjà un compte ?
+        <a href="{% url 'login' %}" class="text-green-600 hover:text-green-700 font-medium">
+          Se connecter
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Ajouter une note{% endblock %}
+{% block header %}Ajouter une note{% endblock %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex justify-center items-center flex-col mb-8">
+        <p class="text-gray-500 mt-2">
+            Créez une nouvelle note.
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow p-8">
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="space-y-6">
+
+            {% csrf_token %}
+
+            <!-- Titre -->
+            <div>
+                <label class="block mb-2 font-medium text-gray-700">
+                    Titre
+                </label>
+
+                {{ form.titre }}
+
+                {% if form.titre.errors %}
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ form.titre.errors.0 }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Contenu -->
+            <div>
+                <label class="block mb-2 font-medium text-gray-700">
+                    Contenu
+                </label>
+
+                {{ form.contenu }}
+
+                {% if form.contenu.errors %}
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ form.contenu.errors.0 }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Image -->
+            <div>
+                <label class="block mb-2 font-medium text-gray-700">
+                    Image
+                </label>
+
+                {{ form.image }}
+
+                {% if form.image.errors %}
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ form.image.errors.0 }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Catégorie -->
+            <div>
+                <label class="block mb-2 font-medium text-gray-700">
+                    Catégorie
+                </label>
+
+                {{ form.categorie }}
+
+                {% if form.categorie.errors %}
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ form.categorie.errors.0 }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Button -->
+            <button
+                type="submit"
+                class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition"
+            >
+                Ajouter la note
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

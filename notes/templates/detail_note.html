@@ -1,0 +1,63 @@
+{% extends "dashboard.html" %} {% block title %}{{ note.titre }}{% endblock %}
+{% block header %}{{ note.titre }}{% endblock %} {% block content %}
+
+<div class="max-w-4xl mx-auto">
+  <div class="bg-white rounded-3xl  overflow-hidden">
+    <!-- Image -->
+    {% if note.image %}
+    <img
+      src="{{ note.image.url }}"
+      alt="{{ note.titre }}"
+      class="w-full h-80 object-cover"
+    />
+    {% endif %}
+
+    <!-- Content -->
+    <div class="p-8">
+      <!-- Category -->
+      <div class="mb-4">
+        <span
+          class="bg-green-100  text-sm px-4 py-1 rounded-full"
+        >
+          {{ note.categorie.nom }}
+        </span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-4xl font-bold text-gray-800 mb-6">{{ note.titre }}</h1>
+
+      <!-- Content -->
+      <div class="text-gray-600 leading-8 text-lg">{{ note.contenu }}</div>
+
+      <!-- Footer -->
+      <div class="mt-8 pt-6  flex justify-between items-center">
+        <span class="text-sm text-gray-400">
+          Créé le {{ note.date_creation|date:"d/m/Y" }}
+          <span class="ml-2">par {{ note.user.username }}</span>
+        </span>
+
+        <div class="flex gap-3">
+          {% if note.user == request.user %}
+
+          <a
+            href="{% url 'note_update' note.pk %}"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-xl transition"
+          >
+            Modifier
+          </a>
+
+          <a
+            href="{% url 'note_delete' note.pk %}"
+            class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl transition"
+          >
+            Supprimer
+          </a>
+          {% endif %} 
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

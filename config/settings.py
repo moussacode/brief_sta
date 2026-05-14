@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'notes',
+    'colorfield',
 ]
 
 MIDDLEWARE = [
@@ -137,6 +138,6 @@ MEDIA_ROOT = BASE_DIR / 'images'
 
 LOGIN_URL ='/comptes/login'
 LOGOUT_URL ='/comptes/logout'
-LOGIN_REDIRECT_URL ='/'
-LOGOUT_REDIRECT_URL ='/'
+LOGIN_REDIRECT_URL ='/mon-espace/toutes-les-notes'
+LOGOUT_REDIRECT_URL ='login'
 LOGIN_URL = 'login'
