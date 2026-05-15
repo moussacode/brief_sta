@@ -1,43 +1,120 @@
-{% extends "dashboard.html" %} {% block title %}{{ note.titre }}{% endblock %}
-{% block header %}{{ note.titre }}{% endblock %} {% block content %}
+{% extends "dashboard.html" %}
 
-<div class="max-w-4xl mx-auto">
-  <div class="bg-white rounded-3xl  overflow-hidden">
+{% block title %}{{ note.titre }}{% endblock %}
+{% block header %}{{ note.titre }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+  <div class="bg-white rounded-3xl overflow-hidden border border-gray-100">
+
     <!-- Image -->
     {% if note.image %}
-    <img
-      src="{{ note.image.url }}"
-      alt="{{ note.titre }}"
-      class="w-full h-80 object-cover"
-    />
+      <img
+        src="{{ note.image.url }}"
+        alt="{{ note.titre }}"
+        class="w-full h-80 object-cover"
+      />
     {% endif %}
 
     <!-- Content -->
     <div class="p-8">
-      <!-- Category -->
-      <div class="mb-4">
-        <span
-          class="bg-green-100  text-sm px-4 py-1 rounded-full"
-        >
-          {{ note.categorie.nom }}
-        </span>
+
+      <!-- Top -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+
+        <div>
+          <span class=" text-sm px-4 py-1 rounded-full" style="background-color: {{ note.categorie.color }}; color: white;">
+            {{ note.categorie.nom }}
+          </span>
+
+          <h1 class="text-4xl font-bold text-gray-800 mt-4">
+            {{ note.titre }}
+          </h1>
+        </div>
+
+       
+
       </div>
 
-      <!-- Title -->
-      <h1 class="text-4xl font-bold text-gray-800 mb-6">{{ note.titre }}</h1>
+      <!-- Texte -->
+      <div class="text-gray-700 leading-8 text-lg whitespace-pre-line">
+        {{ note.contenu }}
+      </div>
 
-      <!-- Content -->
-      <div class="text-gray-600 leading-8 text-lg">{{ note.contenu }}</div>
+      <!-- IA -->
+      <div class="mt-10">
+
+        {% if note.ai_result %}
+
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6">
+
+            <div class="flex items-center justify-between mb-4">
+
+              <h2 class="text-xl font-bold text-gray-800">
+                Analyse IA
+              </h2>
+
+              <form method="post" action="{% url 'analyze_image' note.pk %}">
+                {% csrf_token %}
+
+                <button
+                  class="bg-gray-800 hover:bg-black text-white px-4 py-2 rounded-xl transition"
+                >
+                  Ré-analyser
+                </button>
+              </form>
+
+            </div>
+
+            <div class="text-gray-700 leading-7 whitespace-pre-line">
+              {{ note.ai_result }}
+            </div>
+
+          </div>
+
+        {% else %}
+
+          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6">
+
+            <h2 class="text-xl font-bold text-gray-800 mb-2">
+              Analyse IA
+            </h2>
+
+            <p class="text-gray-600 mb-5">
+              Lance une analyse OCR + IA pour détecter automatiquement
+              les erreurs, logs ou problèmes techniques présents dans l’image.
+            </p>
+
+            <form method="post" action="{% url 'analyze_image' note.pk %}">
+              {% csrf_token %}
+
+              <button
+                class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl transition"
+              >
+                Analyser l'image
+              </button>
+            </form>
+
+          </div>
+
+        {% endif %}
+
+      </div>
 
       <!-- Footer -->
-      <div class="mt-8 pt-6  flex justify-between items-center">
-        <span class="text-sm text-gray-400">
-          Créé le {{ note.date_creation|date:"d/m/Y" }}
-          <span class="ml-2">par {{ note.user.username }}</span>
-        </span>
+      <div class="mt-10 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
+        <div class="text-sm text-gray-400">
+          Créé le {{ note.date_creation|date:"d/m/Y" }}
+          <span class="ml-2">
+            par {{ note.user.username }}
+          </span>
+        </div>
+
+        {% if note.user == request.user %}
         <div class="flex gap-3">
-          {% if note.user == request.user %}
 
           <a
             href="{% url 'note_update' note.pk %}"
@@ -52,10 +129,12 @@
           >
             Supprimer
           </a>
-          {% endif %} 
-         
+
         </div>
+        {% endif %}
+
       </div>
+
     </div>
   </div>
 </div>
