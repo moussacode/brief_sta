@@ -1,16 +1,38 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import DetailView, ListView, CreateView, UpdateView,DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views import View
 from django.contrib.auth.forms import UserCreationForm
-from .models import Entry
+from .models import Categorie, Entry
 from .forms import NoteForm
+from .utils import process_image
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+import os
+
+class AnalyzeImageView(LoginRequiredMixin, View):
+
+    def post(self, request, pk):
+
+        note = get_object_or_404(Entry, pk=pk)
+
+        if not note.image:
+            return redirect('note_detail', pk=note.pk)
+        
+        categorie = note.categorie if note.categorie else "Aucune catégorie"
+        result, text = process_image(note.image.path, categorie, note.contenu)
+
+        print("Text extracted:", text)
+        print("Result from Ollama:", result)
+
+        note.ai_result = result
+        note.save()
+
+
+        return redirect('note_detail', pk=note.pk)
 
 # Create your views here.
-class DashboardView(LoginRequiredMixin, View):
-    def get(self, request):
-        return render(request, 'dashboard.html')
 
 
 class InscriptionView(CreateView):
@@ -35,6 +57,7 @@ class NoteDetailView(LoginRequiredMixin, DetailView):
     model = Entry
     template_name = 'detail_note.html'
     context_object_name = 'note'
+
 
     
 class MesNotesView(LoginRequiredMixin, ListView):
@@ -63,7 +86,7 @@ class NoteUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Entry
     form_class = NoteForm
     template_name = 'update_note.html'
-    success_url = reverse_lazy('mes_notes')
+    
     def get_success_url(self):
         return reverse_lazy('note_detail', kwargs={'pk': self.object.pk})
     def test_func(self):
@@ -73,9 +96,9 @@ class NoteUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 class NoteDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Entry
     template_name = 'delete_note.html'
-    success_url = reverse_lazy('mes_notes')
+    
     def get_success_url(self):
-        return reverse_lazy('mes_notes')
+        return reverse_lazy('mes_notes') 
     def test_func(self):
         note = self.get_object()
         return self.request.user == note.user

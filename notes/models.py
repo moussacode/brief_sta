@@ -8,6 +8,7 @@ from colorfield.fields import ColorField
 class Categorie(models.Model):
     nom = models.CharField(max_length=100)
     description = models.TextField(blank=True)
+    prompt_template = models.TextField(blank=True)
     color = ColorField(default="#479764")
 
     def __str__(self):
@@ -21,6 +22,7 @@ class Entry(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     date_modification = models.DateTimeField(auto_now=True)
     categorie = models.ForeignKey(Categorie, on_delete=models.CASCADE, related_name='notes')
+    ai_result = models.TextField(null=True, blank=True)
     
 
     def __str__(self):
